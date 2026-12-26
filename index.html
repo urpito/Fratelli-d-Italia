@@ -190,24 +190,17 @@
     .btn-sm { min-height: 2.7rem; padding: .6rem 1.1rem; font-size: .88rem; }
 
     /* ---------- Navegación ---------- */
-    .navbar { position: absolute; inset: 0 0 auto; z-index: 100; padding: 1.1rem 0; transition: background-color .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+    .navbar { position: absolute; inset: 0 0 auto; z-index: 100; padding: .6rem 0; background: #fff; box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(44, 28, 20, .35); }
     .js .navbar { position: fixed; }
-    .navbar.scrolled { background: rgba(251, 245, 234, .97); box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(44, 28, 20, .35); padding: .6rem 0; }
     .navbar__inner { display: flex; align-items: center; gap: 2rem; }
-    .brand { display: flex; align-items: center; gap: .7rem; margin-right: auto; color: #fff; transition: color .35s; }
-    .brand img { width: 34px; height: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
-    .brand__name { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; line-height: 1; display: block; white-space: nowrap; }
+    .brand { display: flex; align-items: center; gap: .7rem; margin-right: auto; color: var(--charcoal); }
+    .brand img { width: 40px; height: auto; }
+    .brand__name { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; line-height: 1; display: block; white-space: nowrap; color: var(--red); }
     .brand__sub { display: block; white-space: nowrap; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; opacity: .8; margin-top: .3rem; }
-    .navbar.scrolled .brand { color: var(--charcoal); }
-    .navbar.scrolled .brand__name { color: var(--red); }
-    .navbar.scrolled .brand img { filter: none; }
     .nav { display: flex; gap: 2.2rem; list-style: none; }
-    .nav a { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .9); padding-block: .5rem; background: linear-gradient(currentColor, currentColor) left 85% / 0 1.5px no-repeat; transition: background-size .3s var(--ease-out), color .3s; }
-    .nav a:hover { background-size: 100% 1.5px; }
-    .navbar.scrolled .nav a { color: var(--text); }
-    .navbar.scrolled .nav a:hover { color: var(--red); }
-    .menu-btn { display: none; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; background: none; border: 1.5px solid rgba(255,255,255,.7); border-radius: var(--radius); color: #fff; font: 700 .8rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-    .navbar.scrolled .menu-btn { color: var(--charcoal); border-color: var(--line); }
+    .nav a { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text); padding-block: .5rem; background: linear-gradient(currentColor, currentColor) left 85% / 0 1.5px no-repeat; transition: background-size .3s var(--ease-out), color .3s; }
+    .nav a:hover { background-size: 100% 1.5px; color: var(--red); }
+    .menu-btn { display: none; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; background: none; border: 1.5px solid var(--line); border-radius: var(--radius); color: var(--charcoal); font: 700 .8rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 
     .drawer { position: fixed; inset: 0; z-index: 200; background: var(--cream); padding: 1.1rem var(--gutter) 2rem; display: flex; flex-direction: column; gap: 2rem; opacity: 0; visibility: hidden; transform: translateY(-1rem); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), visibility 0s .35s; }
     .drawer:target { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
@@ -385,6 +378,7 @@
       body { font-size: 1rem; }
       .brand__sub { display: none; }
       .brand__name { white-space: nowrap; font-size: 1.25rem; }
+      .brand img { width: 34px; }
       .hero__content { padding-top: 6.5rem; }
       .hero__actions .btn { flex: 1 1 100%; }
       .about__seal { width: 92px; height: 92px; }
@@ -799,12 +793,6 @@
 <script>
   // Mejora progresiva: sin JS (p. ej. en Squarespace) la web funciona igual
   document.documentElement.classList.add('js');
-
-  // Cabecera: transparente sobre la foto, crema al bajar
-  const navbar = document.getElementById('navbar');
-  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
 
   // Menú móvil (abre con #drawer, se cierra al navegar): Escape también lo cierra
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && location.hash === '#drawer') location.hash = 'inicio'; });

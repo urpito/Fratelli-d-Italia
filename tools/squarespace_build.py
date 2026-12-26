@@ -73,7 +73,10 @@ def main():
     css = css.replace("url(fonts/", f"url({cdn}fonts/")
     scoped = scope_css(css)
     # La plantilla impone su fuente en p, h1… desde CSS externo: nuestras fuentes mandan
-    scoped = re.sub(r"(font(?:-family)?:[^;{}]+?)\s*;", r"\1 !important;", scoped)
+    # (menos dentro de @font-face: ahí !important anula la declaración y la fuente no carga)
+    scoped = "\n".join(
+        line if line.startswith("@font-face") else re.sub(r"(font(?:-family)?:[^;{}]+?)\s*;", r"\1 !important;", line)
+        for line in re.split(r"\n(?=@font-face|#|@media|@keyframes|html)", scoped))
     # Solo se carga en la página que lleva el bloque: ahí manda nuestro diseño
     extra = f"""
 html,body{{overflow-x:clip}}
